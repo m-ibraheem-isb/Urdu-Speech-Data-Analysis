@@ -1,0 +1,69 @@
+{
+  "original_rows": 65340,
+  "original_columns": 13,
+  "cleaned_rows": 65340,
+  "unique_speakers": 419,
+  "missing_before": {
+    "client_id": 0,
+    "path": 0,
+    "sentence_id": 0,
+    "sentence": 0,
+    "sentence_domain": 65338,
+    "up_votes": 0,
+    "down_votes": 0,
+    "age": 5715,
+    "gender": 7295,
+    "accents": 52140,
+    "variant": 65340,
+    "locale": 0,
+    "segment": 65340
+  },
+  "gender_counts": {
+    "male": 40495,
+    "female": 17550,
+    "Unknown": 7295
+  },
+  "age_counts": {
+    "twenties": 58057,
+    "Unknown": 5715,
+    "fourties": 1013,
+    "thirties": 298,
+    "teens": 251,
+    "fifties": 4,
+    "sixties": 2
+  },
+  "mean_sentence_length": 48.26678910315274,
+  "median_sentence_length": 34.0,
+  "max_sentence_length": 400810,
+  "sentences_over_500_characters": 6,
+  "mean_duration": 4.123163085399449,
+  "readable_audio": 65340,
+  "audio_errors": 0,
+  "duration_outliers": 161,
+  "gender_sentence_means": {
+    "male": 48.49556735399432,
+    "female": 52.5414245014245
+  },
+  "gender_duration_means": {
+    "male": 4.161071045808124,
+    "female": 4.067273846153847
+  },
+  "age_sentence_means": {
+    "teens": 39.31474103585657,
+    "twenties": 49.68584322303943,
+    "thirties": 55.09731543624161,
+    "fourties": 37.51628825271471,
+    "fifties": 31.25,
+    "sixties": 52.0,
+    "Unknown": 35.804199475065616
+  },
+  "age_duration_means": {
+    "teens": 4.551633466135458,
+    "twenties": 4.133128890573058,
+    "thirties": 4.211758389261745,
+    "fourties": 4.452485686080948,
+    "fifties": 5.8229999999999995,
+    "sixties": 6.048,
+    "Unknown": 3.938248818897638
+  }
+}
