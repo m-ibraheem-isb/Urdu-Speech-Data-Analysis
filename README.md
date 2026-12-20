@@ -45,8 +45,8 @@ The objective is to understand how data quality, preprocessing, and representati
       Target Language
     </td>
     <td align="center">
-      <h2>EDA</h2>
-      Methodology
+      <h2>5</h2>
+      Visualization Figures
     </td>
     <td align="center">
       <h2>2026</h2>
@@ -74,7 +74,7 @@ Speech recognition systems depend heavily on the quality, diversity, and represe
 
 Low-resource languages often face challenges involving limited annotated speech resources, incomplete metadata, and uneven demographic representation.
 
-This project investigates these challenges within Urdu speech data and explores how statistical analysis and preprocessing can support the development of more reliable multilingual AI systems.
+This project investigates these challenges within Urdu speech data and explores how statistical analysis and preprocessing can support the development of reliable multilingual AI systems.
 
 ---
 
@@ -93,111 +93,111 @@ This project investigates these challenges within Urdu speech data and explores 
 ## Analysis Pipeline
 
 ```mermaid
-flowchart LR
-    A[Raw Dataset] --> B[Data Inspection]
-    B --> C[Data Cleaning]
-    C --> D[Feature Extraction]
-    D --> E[Statistical Analysis]
-    E --> F[Visualization]
-    F --> G[Insights]
+flowchart TD
+    A[Mozilla Common Voice Urdu Dataset] --> B[Data Loading]
+    B --> C[Initial Data Inspection]
+    C --> D[Missing Value Analysis]
+    C --> E[Duplicate Detection]
+    D --> F[Data Cleaning]
+    E --> F
+    F --> G[Metadata Standardization]
+    G --> H[Feature Extraction]
+    H --> I[Statistical Analysis]
+    I --> J[Data Visualization]
+    J --> K[Dataset Quality Assessment]
 ```
-
-The analysis follows a structured data science workflow, beginning with raw metadata inspection and progressing through cleaning, transformation, statistical analysis, and visualization.
 
 ---
 
 ## Exploratory Data Analysis
 
-### 1. Audio Duration Distribution
+### 1. Audio Duration Analysis
 
 <div align="center">
 
-<img src="./figures/duration_distribution.png" width="85%" alt="Audio Duration Distribution">
+<img src="./figures/q1_audio_durations.png" width="95%" alt="Urdu Audio Duration Analysis">
 
-<p><i>Figure 1 — Distribution of Urdu speech recording durations.</i></p>
+<p><i>Figure 1 — Audio duration analysis of Urdu speech recordings.</i></p>
 
 </div>
 
-Recording duration analysis helps identify variability in speech sample lengths and provides insight into the temporal characteristics of the dataset.
+Audio duration analysis examines the temporal characteristics of speech recordings and the variability in recording lengths.
 
-These characteristics are relevant when designing audio preprocessing pipelines for automatic speech recognition systems.
+Understanding these characteristics is important for audio preprocessing, segmentation, padding, and batching in automatic speech recognition systems.
 
 ---
 
-### 2. Sentence Length Distribution
+### 2. Sentence Length Analysis
 
 <div align="center">
 
-<img src="./figures/sentence_length.png" width="85%" alt="Sentence Length Distribution">
+<img src="./figures/q1_sentence_lengths.png" width="95%" alt="Urdu Sentence Length Analysis">
 
-<p><i>Figure 2 — Distribution of Urdu sentence lengths.</i></p>
+<p><i>Figure 2 — Sentence length characteristics of Urdu transcriptions.</i></p>
 
 </div>
 
-Sentence length analysis examines the variation in textual transcriptions associated with speech recordings.
+Sentence length analysis examines the textual characteristics of the transcriptions associated with speech recordings.
 
-This provides insight into the textual composition of the dataset and the variation in transcription lengths.
+This analysis provides insight into the variation in transcription lengths and supports a better understanding of the dataset's textual composition.
 
 ---
 
-### 3. Age and Gender Representation
+### 3. Demographic Representation
 
 <div align="center">
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="./figures/age_distribution.png" width="100%" alt="Age Distribution">
-      <br>
-      <b>Figure 3 — Age Distribution</b>
-    </td>
-    <td align="center" width="50%">
-      <img src="./figures/gender_distribution.png" width="100%" alt="Gender Distribution">
-      <br>
-      <b>Figure 4 — Gender Distribution</b>
-    </td>
-  </tr>
-</table>
+<img src="./figures/q1_demographics.png" width="95%" alt="Speaker Demographic Analysis">
+
+<p><i>Figure 3 — Demographic representation within the Urdu speech dataset.</i></p>
 
 </div>
 
-Demographic analysis examines the distribution of recordings across self-reported age and gender categories.
+Demographic analysis examines the distribution of recordings across self-reported speaker categories, including age and gender.
 
-Understanding demographic representation is important when evaluating the diversity of speech datasets and identifying potential representation limitations.
+Understanding demographic representation is important when evaluating dataset diversity and identifying potential limitations in the available speech resources.
 
-Recording-level distributions do not necessarily represent the number of unique speakers.
+Recording-level distributions should not be interpreted as unique speaker counts.
 
 ---
 
-### 4. Missing Metadata Analysis
+### 4. Comparative Statistical Analysis
 
 <div align="center">
 
-<img src="./figures/missing_metadata.png" width="85%" alt="Missing Metadata Analysis">
+<img src="./figures/q1_comparisons.png" width="95%" alt="Comparative Statistical Analysis">
 
-<p><i>Figure 5 — Missing values across dataset attributes.</i></p>
+<p><i>Figure 4 — Comparative analysis of speech dataset characteristics.</i></p>
 
 </div>
 
-Missing metadata analysis evaluates the completeness of important dataset attributes.
+Comparative analysis helps examine relationships and differences between selected dataset attributes.
 
-Incomplete demographic information limits the ability to assess speaker diversity, while missing essential information may affect the usability of individual recordings.
+Grouped statistical operations provide additional insight into recording characteristics across different categories and support a more detailed understanding of the dataset.
 
 ---
 
-### 5. Duration by Age and Gender
+### 5. Distribution Analysis Using Violin Plots
 
 <div align="center">
 
-<img src="./figures/duration_by_age_gender.png" width="85%" alt="Duration by Age and Gender">
+<img src="./figures/q1_violin.png" width="95%" alt="Violin Plot Distribution Analysis">
 
-<p><i>Figure 6 — Average recording duration across demographic categories.</i></p>
+<p><i>Figure 5 — Statistical distribution analysis using violin plots.</i></p>
 
 </div>
 
-Grouped statistical analysis examines average recording duration across combinations of age and gender categories.
+Violin plots combine distribution density with statistical summaries, providing a more detailed representation of numerical data than simple averages.
 
-This provides additional insight into recording characteristics across demographic groups.
+They help visualize:
+
+- Distribution shape.
+- Data concentration.
+- Variability across categories.
+- Potential skewness.
+- Differences between group distributions.
+
+This visualization complements conventional histograms and bar charts by providing additional statistical context.
 
 ---
 
@@ -217,7 +217,11 @@ This provides additional insight into recording characteristics across demograph
 
 ## Data Preprocessing
 
-### Missing Value Handling
+Real-world speech datasets frequently contain missing values, inconsistent labels, and duplicate entries.
+
+The preprocessing stage focuses on improving metadata consistency before statistical analysis.
+
+### 1. Missing Value Handling
 
 Essential metadata fields are checked for missing values to identify incomplete recording entries.
 
@@ -233,7 +237,7 @@ df["gender"] = df["gender"].fillna("unknown")
 df["accents"] = df["accents"].fillna("unknown")
 ```
 
-### Duplicate Detection
+### 2. Duplicate Detection
 
 Duplicate recording entries are identified using audio file paths.
 
@@ -241,11 +245,11 @@ Duplicate recording entries are identified using audio file paths.
 df = df.drop_duplicates(subset="path")
 ```
 
-This helps prevent repeated observations from influencing statistical distributions.
+Removing duplicate entries prevents repeated observations from unnecessarily influencing statistical distributions.
 
-### Metadata Standardization
+### 3. Metadata Standardization
 
-Inconsistent categorical labels are standardized to support meaningful demographic comparisons.
+Inconsistent categorical labels are standardized to improve the reliability of demographic analysis.
 
 ```python
 df["gender"] = df["gender"].replace({
@@ -254,9 +258,9 @@ df["gender"] = df["gender"].replace({
 })
 ```
 
-### Feature Extraction
+### 4. Feature Extraction
 
-Sentence length can be derived from transcription text for additional analysis.
+Sentence length can be derived from transcription text to support additional statistical analysis.
 
 ```python
 df["sentence_length"] = df["sentence"].str.len()
@@ -264,13 +268,15 @@ df["sentence_length"] = df["sentence"].str.len()
 
 This example measures sentence length in characters.
 
-### Grouped Statistical Analysis
+### 5. Grouped Statistical Analysis
 
-Average recording duration is examined across combinations of age and gender categories.
+Grouped aggregation is used to examine recording characteristics across demographic categories.
 
 ```python
 df.groupby(["age", "gender"])["duration"].mean()
 ```
+
+These representative operations demonstrate practical applications of data cleaning, transformation, feature extraction, and aggregation using Pandas.
 
 ---
 
@@ -284,23 +290,34 @@ df.groupby(["age", "gender"])["duration"].mean()
 | Categorical Analysis | Examining demographic representation |
 | Feature Extraction | Deriving analytical features |
 | Grouped Aggregation | Comparing recording characteristics |
-| Histograms | Visualizing numerical distributions |
+| Histograms | Examining numerical distributions |
 | Bar Charts | Comparing categorical distributions |
-| Exploratory Analysis | Assessing dataset quality |
+| Violin Plots | Visualizing statistical distributions and density |
+| Exploratory Analysis | Assessing overall dataset quality |
 
 ---
 
 ## Key Insights
 
-| Area | Insight |
-|---|---|
-| Metadata Quality | Incomplete metadata limits reliable analysis of speaker diversity. |
-| Speaker Representation | Dataset size alone does not guarantee balanced demographic representation. |
-| Recording Characteristics | Audio duration and sentence length are relevant to speech preprocessing requirements. |
-| Data Consistency | Duplicate entries and inconsistent labels can influence statistical results. |
-| Low-Resource Languages | Understanding available speech resources is important before developing language-specific AI systems. |
+### Metadata Quality
 
-The analysis emphasizes the importance of data-centric AI, where understanding and improving dataset quality is an essential step before model development.
+Incomplete metadata limits the reliability of conclusions about speaker diversity, even when the associated audio recordings remain usable.
+
+### Demographic Representation
+
+A large number of recordings does not necessarily guarantee balanced representation across demographic groups.
+
+### Recording Characteristics
+
+Audio duration and sentence length provide important context for understanding speech dataset composition and preprocessing requirements.
+
+### Data Consistency
+
+Duplicate detection, missing value handling, and categorical standardization are important steps before performing meaningful statistical analysis.
+
+### Low-Resource Language Challenges
+
+Understanding the characteristics and limitations of available speech resources is an important step toward developing reliable Urdu language technologies.
 
 ---
 
@@ -308,7 +325,7 @@ The analysis emphasizes the importance of data-centric AI, where understanding a
 
 | Technology | Application |
 |---|---|
-| Python | Data processing and analysis |
+| Python | Data processing and statistical analysis |
 | Pandas | Data cleaning, transformation, and aggregation |
 | Matplotlib | Statistical visualization |
 | Seaborn | Distribution and categorical visualization |
@@ -323,10 +340,13 @@ The analysis emphasizes the importance of data-centric AI, where understanding a
 Urdu-Speech-Data-Analysis/
 │
 ├── figures/
-│   └── Generated visualizations
+│   ├── q1_audio_durations.png
+│   ├── q1_comparisons.png
+│   ├── q1_demographics.png
+│   ├── q1_sentence_lengths.png
+│   └── q1_violin.png
 │
 ├── results/
-│   └── Analysis results
 │
 ├── analysis.py
 ├── urdu_speech_analysis.ipynb
@@ -336,7 +356,7 @@ Urdu-Speech-Data-Analysis/
 
 | File / Directory | Description |
 |---|---|
-| [`figures/`](./figures/) | Generated charts and statistical visualizations |
+| [`figures/`](./figures/) | Generated statistical visualizations |
 | [`results/`](./results/) | Exported analytical results |
 | [`analysis.py`](./analysis.py) | Python analysis script |
 | [`urdu_speech_analysis.ipynb`](./urdu_speech_analysis.ipynb) | Interactive Jupyter Notebook |
@@ -351,9 +371,6 @@ Urdu-Speech-Data-Analysis/
 
 ```bash
 git clone https://github.com/m-ibraheem-isb/Urdu-Speech-Data-Analysis.git
-```
-
-```bash
 cd Urdu-Speech-Data-Analysis
 ```
 
@@ -369,7 +386,7 @@ Download the Urdu speech dataset from:
 
 [Mozilla Common Voice](https://commonvoice.mozilla.org/)
 
-Extract the dataset locally and configure the dataset path in the analysis script or notebook.
+Extract the dataset locally and configure the dataset path inside the analysis script or notebook.
 
 ### 4. Run the Analysis
 
@@ -379,30 +396,29 @@ Using the Python script:
 python analysis.py
 ```
 
-Alternatively, use Jupyter Notebook:
+Alternatively, launch the Jupyter Notebook:
 
 ```bash
 jupyter notebook urdu_speech_analysis.ipynb
 ```
 
-Execute the notebook cells sequentially to reproduce the analysis.
+Execute the notebook cells sequentially to reproduce the analysis and visualizations.
 
 ---
 
 ## Results and Visualizations
 
-Generated analytical outputs are organized into two directories:
+The generated analytical outputs are organized into dedicated directories for visualizations and exported results.
 
-- [`figures/`](./figures/) — Statistical plots and visualizations.
-- [`results/`](./results/) — Exported analysis results.
-
-The complete interactive analysis is available in the Jupyter Notebook.
+<div align="center">
 
 [![Notebook](https://img.shields.io/badge/View-Jupyter_Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](./urdu_speech_analysis.ipynb)
 
 [![Figures](https://img.shields.io/badge/View-All_Figures-3776AB?style=for-the-badge)](./figures/)
 
 [![Results](https://img.shields.io/badge/View-Analysis_Results-2EA44F?style=for-the-badge)](./results/)
+
+</div>
 
 ---
 
@@ -441,6 +457,14 @@ The complete interactive analysis is available in the Jupyter Notebook.
 
 ---
 
+## Research and Learning Objectives
+
+This project represents an initial exploration of data-centric artificial intelligence, speech processing, and low-resource language technology.
+
+The broader objective is to understand how dataset quality, preprocessing, and representation influence the development of reliable multilingual AI systems.
+
+---
+
 ## Academic Context
 
 | | |
@@ -466,7 +490,7 @@ FAST-NUCES Islamabad
 
 ## Acknowledgements
 
-The dataset used in this project is provided by Mozilla Common Voice and its community of volunteer contributors, supporting the development of accessible multilingual speech technologies.
+The dataset used in this project is provided by Mozilla Common Voice and its community of volunteer contributors, supporting the development of open and accessible multilingual speech technologies.
 
 ---
 
